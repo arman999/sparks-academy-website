@@ -65,7 +65,7 @@ export const cards: (
   { type: "quote", text: "My child came completely out of his shell!", author: "Sparks Mom" },
   {
     type: "quote",
-    text: "I love this place because you teach us things we can actually use in real life",
+    text: "I love this place because we learn things we can actually use in real life",
     author: "Sparks Student",
   },
 ];
