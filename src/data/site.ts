@@ -37,7 +37,7 @@ export const hero = {
   highlight: "joy",
   rotatingWords: ["joy", "confidence", "curiosity", "excellence", "teamwork", "kindness", "wonder"],
   subtitle:
-    "Sparks Academy is a project-based learning environment for K–6th graders, sparking academic and personal growth through collaboration, hands-on learning and joy.",
+    "Sparks Academy is a project-based enrichment center for K–6th graders, sparking academic and personal growth through collaboration, hands-on learning, and joy.",
   primaryCta: "Join Sparks Today",
   secondaryCta: { label: "Explore our programs", href: "#programs" },
   facts: [
@@ -75,16 +75,16 @@ export const vision = {
   eyebrow: "Sparks Academy vision",
   title: "Sparking academic and personal growth through collaboration, hands-on learning and joy.",
   vision:
-    "Our vision is to spark the joy of learning in every child's heart. Empower children to be excellent team members and challenge themselves academically through an innovative, student-led educational experience. We are committed to fostering academic and personal growth through hands-on projects and interactive activities so they grow into confident individuals who contribute positively to their families, communities, and the world.",
+    "Our vision is to spark the joy of learning in every child's heart, helping them grow into confident, curious individuals who contribute positively to their families, communities, and the world.",
   mission:
-    "Our mission is to empower children to be excellent team members and challenge themselves academically through an innovative, student-led educational experience. We are committed to fostering academic and personal growth through hands-on projects and interactive activities.",
+    "Our mission is to empower learners to become excellent team members and challenge themselves through an innovative, student-led enrichment experience. We are committed to fostering academic and personal growth through hands-on projects and interactive activities that support what they are learning at home and through their school.",
   subjects: [
-    { icon: "bookOpen", label: "Language arts" },
-    { icon: "calculator", label: "Math" },
-    { icon: "flask", label: "Science" },
-    { icon: "globe", label: "Cultural studies" },
     { icon: "briefcase", label: "Entrepreneurship" },
-    { icon: "heart", label: "Good character" },
+    { icon: "flask", label: "Applied STEM" },
+    { icon: "palette", label: "Creative arts" },
+    { icon: "globe", label: "Cultural studies" },
+    { icon: "mic", label: "Public speaking" },
+    { icon: "heart", label: "Character & life skills" },
   ] satisfies { icon: IconName; label: string }[],
 };
 
@@ -98,22 +98,22 @@ export const teams = {
       name: "Big Sparks Team",
       grades: "Grades 4–6",
       tone: "brand" as const,
-      body: "Students engage in project-based learning for language arts, cultural studies, science, math, character building (virtues) and cultivating an entrepreneur-like mindset. The projects and their layered learning are led by the students as much as possible, with the guidance of Sparks teachers. Students have innate abilities and talents; our unique project-based learning approach gives our kids opportunities to rise to their potential as leaders and collaborators.",
-      tags: ["Language arts", "Cultural studies", "Science", "Math", "Virtues", "Entrepreneurship"],
+      body: "The Big Sparks engage in project-based enrichment applying language arts, cultural studies, science, math, strong character & life skills, and cultivating an entrepreneur-like mindset in every project. The projects and their layered learning are led by the students as much as possible, with the guidance of Sparks facilitators. Students have innate abilities and talents; our unique project-based learning approach gives our kids opportunities to rise to their potential as leaders and collaborators.",
+      tags: ["Entrepreneurship", "Leadership", "Life skills", "Arts & Digital arts", "Applied STEM", "Cultural studies", "Public speaking"],
     },
     {
       name: "Little Sparks Team",
       grades: "Grades K–3",
       tone: "spark" as const,
-      body: "In Little Sparks, students build leadership skills by helping lead whole-group lessons. They also take part in hands-on activities for writing, reading, science, cultural studies, personal development, entrepreneurship, and Spanish, and work as a team during project-based learning that involves multiple subjects.",
-      tags: ["Reading", "Writing", "Science", "Spanish", "Cultural studies", "Leadership"],
+      body: "In Little Sparks, young learners build confidence, communication and leadership skills by helping lead group workshops and collaborative projects. Through hands-on, project-based enrichment, they work together as a team applying reading, writing, science, cultural studies, personal development, entrepreneurship, and Spanish in ways that draw on multiple skills and abilities.",
+      tags: ["Entrepreneurship", "Communication skills", "Creative arts", "Personal development", "Conversational Spanish", "Hands-on science", "Reading & writing"],
     },
   ],
 };
 
-/* ---------- Schedule, location & tuition ---------- */
+/* ---------- Schedule, location & enrichment fees ---------- */
 export const program = {
-  eyebrow: "Schedule, location & tuition",
+  eyebrow: "Schedule, location & enrichment fees",
   title: "Fridays and Mondays are for sparking JOY.",
   schedule: {
     day: "Fridays & Mondays",
@@ -123,46 +123,44 @@ export const program = {
   character: {
     time: "9:30 – 10:00 AM",
     title: "Free & optional character session",
-    body: "Before class, we host a session focused exclusively on character development. This inclusive space welcomes both interfaith and secular perspectives to explore the virtues that build strong, resilient characters.",
-    virtues: ["Generosity", "Truthfulness", "Focus", "Wisdom", "Patience", "Confidence"],
+    body: "Before our 10:00 AM sessions, we host a gathering focused exclusively on character development. This inclusive space welcomes families of all backgrounds to explore the timeless qualities that build strong, ethical, and resilient character.",
+    characterTags: ["Integrity", "Courage", "Curiosity", "Generosity", "Truthfulness", "Empathy", "Responsibility", "Focus", "Confidence", "Kindness", "Self-discipline", "Initiative", "Respect", "Patience", "Wisdom", "Teamwork"],
   },
   location: {
     city: "Riverside, CA",
     note: "Questions about the location? Call us anytime.",
   },
-   tuition: [
-    { label: "1-day drop-off", price: "$180", unit: "per month, per child" },
-    { label: "2-day drop-off", price: "$350", unit: "per month, per child" },
-    { label: "Registration fee", price: "$20", unit: "one time" },
-    { label: "Materials fee", price: "$40", unit: "for the whole year (subsidized)" },
+   enrichmentFees: [
+    { label: "1 session a week enrichment", price: "$190", unit: "per month, per child" },
+    { label: "2 sessions a week enrichment", price: "$350", unit: "per month, per child" },
   ],
   peanutFree:
-    "Sparks is a peanut-free program. Please make sure snacks and lunches are peanut-free.",
+    "Sparks is a peanut-free space. To help keep all learners safe, please make sure all snacks and lunches are peanut-free.",
 };
 
 /* ---------- Comparison table ---------- */
 export const comparison = {
-  eyebrow: "Why Sparks",
+  eyebrow: "Why Sparks?",
   title: "Learning that fits your child, not the other way around.",
   leftTitle: "Conventional learning",
   rightTitle: "Sparks Academy",
   // Each pair is [left column, right column] on the same row.
   rows: [
     [
-      "Every child moves through the same lessons at the same pace, ready or not",
-      "Customized curriculum that meets every child at their own pace, unique interests, and skill level (whether below, at, or above grade level)",
+      "Every student moves through the same lessons at the same pace, regardless of their readiness or interest",
+      "Personalized enrichment experiences that meet every learner at their own pace, unique personal interests, and skill level (whether below, at, or above grade level)",
     ],
     [
-      "Teacher-led lessons that can feel disconnected from real life",
-      "Student-led project-based learning with real-world applications for their lives",
+      "Passive, textbook-heavy routines that can feel disconnected from real life",
+      "Hands-on, student-led project-based sessions that bring learning to life through real-world applications",
     ],
     [
-      "Hard tasks and mistakes are something to avoid",
-      "Building character and resilience by taking on challenges, while sparking the joy of tackling hard things and learning new things",
+      "Hard tasks and mistakes feel like something to avoid under the fear and pressure of getting the wrong answer",
+      "Character and resilience building: embracing challenges, sparking the joy of doing hard things, and stretching ourselves to apply our skills or learn new ones",
     ],
     [
-      "A fixed list of topics that leaves little room for curiosity",
-      "Real-time adaptive learning experiences that build on each child’s curiosity, interests, and readiness to learn",
+      "A rigid, fixed schedule that leaves little room for curiosity",
+      "Real-time adaptive learning experiences that build on each learner’s curiosity, readiness, and natural interests while helping them apply what they are learning at home and through their school",
     ],
   ] as [string, string][],
 };
@@ -178,20 +176,20 @@ export const faq = {
       a: "To join Sparks Academy, fill out our registration form: [JOIN]. After you register, one of our coordinators will be happy to call you and answer any follow-up questions. You can also call us at [PHONE].",
     },
     {
-      q: "How much is tuition and fees?",
-      a: "Our drop-off program is $180 a month per child for one day a week, or $350 a month for two days (Mondays and Fridays). The registration fee is $20, and the materials fee is subsidized: only $40 for the entire year.",
+      q: "How much are the enrichment fees?",
+      a: "Our weekly enrichment sessions are $190 a month per student for one session per week, or $350 a month for two sessions per week (Mondays and Fridays).",
     },
     {
-      q: "Will I be able to watch my student in class?",
-      a: "Sparks Academy is a drop-off program for both Little Sparks and Big Sparks. Parents are welcome to observe their children from the designated waiting room, but are not part of the classroom activities.",
+      q: "Will I be able to watch my student during sessions?",
+      a: " Sparks Academy Enrichment runs independent, student-focused sessions for both Little Sparks and Big Sparks. Parents are welcome to observe from our designated waiting area, though parents do not participate directly in the workshop activities.",
     },
     {
       q: "Does my child bring lunch?",
-      a: "Yes. Please pack a peanut-free lunch to eat with their friends. We also suggest a snack they can enjoy during their first break between rotations. Children should bring a water bottle each session.",
+      a: "Yes. Please pack a peanut-free lunch for your child, along with a snack for between activities. And don't forget a water bottle for each session.",
     },
     {
       q: "Is your enrichment center aligned with state standards?",
-      a: "Yes. Our programs are designed to foster both academic growth and character development. By delivering a high-quality educational experience that aligns with your charter school’s specific learning objectives, we make it seamless for families and charter administrators to meet state and charter requirements.",
+      a: "Yes. Our supplemental enrichment sessions reinforce core academic thinking, communication, character development, and real-world readiness by applying them to hands-on projects. While your charter school’s credentialed teacher (your Homeschool Teacher or Educational Facilitator, often called an HST or EF) leads your child’s independent study plan, we complement their work and make documenting student progress effortless.",
     },
     {
       q: "Do you work with students with special needs?",

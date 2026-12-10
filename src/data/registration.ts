@@ -63,7 +63,7 @@ export const policies: Policy[] = [
           "If I have agreed to volunteer, I commit to fulfilling my assigned duties as scheduled or arranged. I acknowledge that, for volunteering parents, participation is essential to the success and safety of the program.",
           "I understand that if an ongoing issue arises between children of different families, parents from both families will come together to guide the children in solving the problem. Our goal is to develop character and bring out the best that is already innate in every child.",
           "If my child is not potty trained, I understand that I must be present at all times.",
-          "I acknowledge that this is a peanut-free program and will not pack or bring any food items containing peanuts or peanut butter.",
+          "I acknowledge that this is a peanut-free enrichment space and will not pack or bring any food items containing peanuts or peanut butter.",
           "I understand that solidarity of the learning team and parents is absolutely essential at SPARKS. I am committed to the learning, character development, and joy of not only my own children but every child who attends SPARKS Academy.",
         ],
       },
@@ -166,7 +166,7 @@ export const policies: Policy[] = [
         p: "I understand that some classes and activities may include, without limitation, jumping, stretching, running, physical games and sports, using scissors and paints, handling ingredients for science experiments, cooking with open flames under supervision, using various food ingredients, and other related activities. I understand that some activities involve inherent risks, including physical strain or bodily injury.",
       },
       {
-        p: "We are a peanut-free program and consistently remind students and families not to bring peanut-ingredient foods, but we cannot guarantee that the environment will be completely free of peanuts or other allergens. As the parent or guardian, you are responsible for constantly reminding your child not to take or accept food from anyone else and for ensuring that your child is consistently vocal about any allergies they may have.",
+        p: "We are a peanut-free enrichment space and consistently remind students and families not to bring peanut-ingredient foods, but we cannot guarantee that the environment will be completely free of peanuts or other allergens. As the parent or guardian, you are responsible for constantly reminding your child not to take or accept food from anyone else and for ensuring that your child is consistently vocal about any allergies they may have.",
       },
       {
         p: "To the extent permitted by law, I agree to release, indemnify, and hold harmless SPARKS Academy from claims, demands, or causes of action arising from my child(ren)’s or my participation in SPARKS Academy activities, including claims involving injury, illness, damage, or loss, except where such release is prohibited by law.",

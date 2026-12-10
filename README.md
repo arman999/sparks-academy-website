@@ -2,7 +2,7 @@
 
 The one-page website for **Sparks Academy** plus the **Join Sparks Today** registration form.
 
-- **Homepage** (`/`): hero, scrolling cards, vision, programs, schedule & tuition, comparison, FAQ.
+- **Homepage** (`/`): hero, scrolling cards, vision, programs, schedule & enrichment fees, comparison, FAQ.
 - **Registration** (`/join`): dynamic form (1–4 children), policies with e-signatures.
 - **Thank-you page** (`/join/thanks`).
 
