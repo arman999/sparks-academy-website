@@ -68,6 +68,11 @@ export const cards: (
     text: "I love this place because we learn things we can actually use in real life",
     author: "Sparks Student",
   },
+  {
+    type: "quote",
+    text: "My child is now challenging himself at home and tackles harder things. It's really a testament to what you're doing at Sparks.",
+    author: "Sparks Mom",
+  },
 ];
 
 /* ---------- Vision & mission ---------- */
