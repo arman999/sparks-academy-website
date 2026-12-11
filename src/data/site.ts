@@ -202,7 +202,7 @@ export const faq = {
     },
     {
       q: "What homeschool charters are you affiliated with?",
-      a: "We are working to establish partnerships with a handful of charter schools. If you’d like to recommend Sparks Academy to your charter school, please call us at [PHONE].",
+      a: "Several of our parents have recommended us to their charter schools and asked us to apply, so we are currently in the process of becoming an approved educational vendor with a few local charters. If you'd like to request Sparks Academy Enrichment as a vendor with yours, please call us at [PHONE].",
     },
   ],
 };
