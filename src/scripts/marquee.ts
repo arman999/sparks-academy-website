@@ -8,11 +8,26 @@ document.querySelectorAll<HTMLButtonElement>("[data-marquee-toggle]").forEach((b
   const pauseIcon = button.querySelector<HTMLElement>("[data-icon-pause]");
   const playIcon = button.querySelector<HTMLElement>("[data-icon-play]");
 
-  // Hide the button when the visitor has reduced motion on (nothing moves anyway).
+  const speedButton = section?.querySelector<HTMLButtonElement>("[data-marquee-speed]");
+
+  // Hide the buttons when the visitor has reduced motion on (nothing moves anyway).
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     button.hidden = true;
+    if (speedButton) speedButton.hidden = true;
     return;
   }
+
+  // Speed button: 1× → 2× → 3× → 1×. Changing playbackRate keeps each animation's
+  // current position (no jump) and doesn't touch the paused state.
+  let speed = 1;
+  speedButton?.addEventListener("click", () => {
+    speed = (speed % 3) + 1;
+    marquee.getAnimations({ subtree: true }).forEach((animation) => {
+      animation.playbackRate = speed;
+    });
+    speedButton.textContent = `${speed}×`;
+    speedButton.setAttribute("aria-label", `Scrolling speed: ${speed} times`);
+  });
 
   button.addEventListener("click", () => {
     const paused = marquee.toggleAttribute("data-paused");

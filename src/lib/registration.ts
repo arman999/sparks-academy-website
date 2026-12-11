@@ -217,7 +217,7 @@ async function sendEmail(env: RegistrationEnv, msg: { to: string[]; subject: str
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.FROM_EMAIL || "Sparks Academy <onboarding@resend.dev>",
+      from: env.FROM_EMAIL || "Sparks Academy Enrichment <onboarding@resend.dev>",
       to: msg.to,
       subject: msg.subject,
       html: msg.html,
@@ -255,7 +255,7 @@ export async function sendRegistrationEmails(env: RegistrationEnv, d: Registrati
         replyTo: env.NOTIFY_EMAIL.split(",")[0].trim(),
         subject: "Welcome to the Sparks family!",
         html: wrap(
-          `<h1 style="font:800 26px system-ui,sans-serif;margin:0 0 12px;color:#1155cc">Welcome to the Sparks family!</h1><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Hi ${escapeHtml(d.parents[0].first)}, thank you for registering ${escapeHtml(kids)} at Sparks Academy. One of our coordinators will reach out soon to welcome you and answer any questions. You can also call us at 559.904.0999.</p><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Here is a copy of what you submitted, for your records:</p>${summary}`,
+          `<h1 style="font:800 26px system-ui,sans-serif;margin:0 0 12px;color:#1155cc">Welcome to the Sparks family!</h1><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Hi ${escapeHtml(d.parents[0].first)}, thank you for registering ${escapeHtml(kids)} at Sparks Academy Enrichment. One of our coordinators will reach out soon to welcome you and answer any questions. You can also call us at 559.904.0999.</p><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Here is a copy of what you submitted, for your records:</p>${summary}`,
         ),
       });
       status.push("confirm:sent");

@@ -25,7 +25,7 @@ const steps = [
 ];
 ---
 
-<Layout title="Join Sparks Today" description="Register your child for Sparks Academy, a project-based learning enrichment center for 1st–6th graders in Riverside, CA.">
+<Layout title="Join Sparks Today" description="Register your child for Sparks Academy Enrichment, a project-based learning center for K–6th graders in Riverside, CA.">
   <script slot="head" is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <header class="container-page flex items-center justify-between gap-4 py-5">
@@ -114,7 +114,7 @@ const steps = [
         </Section>
 
         {/* 2. Children */}
-        <Section id="children" step={2} title="Your children" intro="Add each child who will attend Sparks Academy.">
+        <Section id="children" step={2} title="Your children" intro="Add each child who will attend Sparks Academy Enrichment.">
           <div class="max-w-xs">
             <Field name="child_count" label="How many children will be enrolling?" type="select" required options={childNumbers.map(String)} />
           </div>

@@ -28,7 +28,7 @@
   // are added with `npx wrangler secret put NAME` or in the Cloudflare dashboard.
   "vars": {
     "NOTIFY_EMAIL": "agoshtas@gmail.com",
-    "FROM_EMAIL": "Sparks Academy <registrations@sparksacademyenrichment.com>",
+    "FROM_EMAIL": "Sparks Academy Enrichment <registrations@sparksacademyenrichment.com>",
     "SEND_CONFIRMATION": "true"
   }
 }

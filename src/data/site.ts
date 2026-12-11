@@ -9,7 +9,7 @@
 import type { IconName } from "./icons";
 
 export const site = {
-  name: "Sparks Academy",
+  name: "Sparks Academy Enrichment",
   tagline: "Team Learning Homeschool Enrichment Center",
   description:
     "A joyful project-based learning enrichment center for K–6th graders in Riverside, CA, combining academic excellence with deep character building.",
@@ -37,7 +37,7 @@ export const hero = {
   highlight: "joy",
   rotatingWords: ["joy", "confidence", "curiosity", "excellence", "teamwork", "kindness", "wonder"],
   subtitle:
-    "Sparks Academy is a project-based enrichment center for K–6th graders, sparking academic and personal growth through collaboration, hands-on learning, and joy.",
+    "Sparks Academy Enrichment is a project-based enrichment center for K–6th graders, sparking academic and personal growth through collaboration, hands-on learning, and joy.",
   primaryCta: "Join Sparks Today",
   secondaryCta: { label: "Explore our programs", href: "#programs" },
   facts: [
@@ -46,7 +46,7 @@ export const hero = {
     { icon: "mapPin", text: "Riverside, CA" },
   ] satisfies { icon: IconName; text: string }[],
   // Describe the hero photo for screen readers (used once src/assets/hero.jpg exists)
-  photoAlt: "Sparks Academy students working together on a hands-on project",
+  photoAlt: "Sparks Academy Enrichment students working together on a hands-on project",
   // Floating labels around the hero picture
   orbit: ["Public speaking", "Science", "Entrepreneurship", "Character", "Math", "Cultural studies", "Teamwork", "ELA", "Theater"],
 };
@@ -77,7 +77,7 @@ export const cards: (
 
 /* ---------- Vision & mission ---------- */
 export const vision = {
-  eyebrow: "Sparks Academy vision",
+  eyebrow: "Sparks Academy Enrichment vision",
   title: "Sparking academic and personal growth through collaboration, hands-on learning and joy.",
   vision:
     "Our vision is to spark the joy of learning in every child's heart, helping them grow into confident, curious individuals who contribute positively to their families, communities, and the world.",
@@ -178,7 +178,7 @@ export const faq = {
   items: [
     {
       q: "How do I register and enroll?",
-      a: "To join Sparks Academy, fill out our registration form: [JOIN]. After you register, one of our coordinators will be happy to call you and answer any follow-up questions. You can also call us at [PHONE].",
+      a: "To join Sparks Academy Enrichment, fill out our registration form: [JOIN]. After you register, one of our coordinators will be happy to call you and answer any follow-up questions. You can also call us at [PHONE].",
     },
     {
       q: "How much are the enrichment fees?",
