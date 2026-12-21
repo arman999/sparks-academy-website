@@ -204,6 +204,16 @@ export const faq = {
       q: "What homeschool charters are you affiliated with?",
       a: "Several of our parents have recommended us to their charter schools and asked us to apply, so we are currently in the process of becoming an approved educational vendor with a few local charters. If you'd like to request Sparks Academy Enrichment as a vendor with yours, please call us at [PHONE].",
     },
+    {
+      q: "What is the free character-building session at 9:30 AM?",
+      // A blank line (\n\n) starts a new paragraph.
+      a:
+        "We know every family's morning looks a little different, and to accommodate your family and offer flexibility, we open at 9:30 AM to give you flexible drop-off options, whether an earlier 9:30 AM start fits your schedule best or you prefer to arrive closer to 10:00 AM." +
+        "\n\n" +
+        "During this window, students participate in a nonsectarian social-emotional learning (SEL) session centered on universal human values and everyday character development, helping students build strong character and a confident, capable mindset. Designed to welcome students from all backgrounds, it sets a grounded, positive tone for the day through reading, discussions, reflections, and practical habits." +
+        "\n\n" +
+        "Throughout the year, this will be the morning space where students explore core traits such as integrity, courage, self-discipline, empathy, kindness, generosity, initiative, responsibility, respect, patience, teamwork, confidence, humility, and other qualities, practicing how to apply them in friendships, projects, and daily life.",
+    },
   ],
 };
 

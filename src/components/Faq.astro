@@ -26,18 +26,21 @@ const parts = (text: string) => text.split(/(\[JOIN\]|\[PHONE\])/g).filter(Boole
               <Icon name="chevronDown" size={20} />
             </span>
           </summary>
-          <div class="px-6 pb-6 text-lg text-ink-soft md:px-7">
-            <p>
-              {parts(item.a).map((part) =>
-                part === "[JOIN]" ? (
-                  <a href={site.joinPath} class="font-extrabold text-brand underline underline-offset-4">Join Sparks Today</a>
-                ) : part === "[PHONE]" ? (
-                  <a href={site.phoneHref} class="font-extrabold whitespace-nowrap text-brand underline underline-offset-4">{site.phone}</a>
-                ) : (
-                  part
-                ),
-              )}
-            </p>
+          <div class="space-y-4 px-6 pb-6 text-lg text-ink-soft md:px-7">
+            {/* A blank line (\n\n) in an answer starts a new paragraph. */}
+            {item.a.split("\n\n").map((paragraph) => (
+              <p>
+                {parts(paragraph).map((part) =>
+                  part === "[JOIN]" ? (
+                    <a href={site.joinPath} class="font-extrabold text-brand underline underline-offset-4">Join Sparks Today</a>
+                  ) : part === "[PHONE]" ? (
+                    <a href={site.phoneHref} class="font-extrabold whitespace-nowrap text-brand underline underline-offset-4">{site.phone}</a>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
+            ))}
           </div>
         </details>
       ))}
