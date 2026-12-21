@@ -17,6 +17,7 @@ if (form) {
   /* ---------- 1. Show only as many child blocks as needed ---------- */
   const countSelect = $<HTMLSelectElement>('[name="child_count"]');
   const childBlocks = $$<HTMLFieldSetElement>("[data-child]");
+  const REQUIRED_CHILD_FIELDS = /_(name|dob|grade|allergies|program|school|payment)$/;
 
   const syncChildren = () => {
     const count = Number(countSelect?.value || 1);
@@ -26,9 +27,7 @@ if (form) {
       block.hidden = !show;
       block.disabled = !show; // disabled fields are not submitted or validated
       $$<HTMLInputElement>("input, select, textarea", block).forEach((el) => {
-        if (el.name.endsWith("_name") || el.name.endsWith("_dob") || el.name.endsWith("_grade") || el.name.endsWith("_allergies")) {
-          el.required = show;
-        }
+        if (REQUIRED_CHILD_FIELDS.test(el.name)) el.required = show;
       });
       // update the "(optional)" / "*" markers to match
       $$(".field", block).forEach((field) => {
@@ -42,6 +41,11 @@ if (form) {
   syncChildren();
 
   /* ---------- 2. Photo permission: signature only when "yes" ---------- */
+  // Yes → show the signature, mark it required (*). No/unanswered → hide it,
+  // clear it, and drop the requirement (disabled fields are skipped on submit).
+  const requiredMark = () => Object.assign(document.createElement("span"), { className: "text-brand", textContent: " *", ariaHidden: "true" });
+  const optionalMark = () => Object.assign(document.createElement("span"), { className: "font-semibold text-ink-soft", textContent: " (optional)" });
+
   $$<HTMLFieldSetElement>("[data-photo]").forEach((group) => {
     const name = group.dataset.photo!;
     const sigBox = $("[data-photo-sig]", group);
@@ -52,11 +56,17 @@ if (form) {
       if (sig) {
         sig.required = yes;
         sig.disabled = !yes;
+        if (!yes) sig.value = "";
       }
+      sigBox?.querySelector("label span")?.replaceWith(yes ? requiredMark() : optionalMark());
       const hint = sigBox?.querySelector(".field p[id$='-hint']");
-      if (hint) hint.remove();
+      if (hint) hint.textContent = "Required when giving permission.";
+      return yes;
     };
-    group.addEventListener("change", sync);
+    group.addEventListener("change", () => {
+      // Switching to "No" clears any leftover "please sign" error.
+      if (!sync() && sig) setError(sig.name, "");
+    });
     sync();
   });
 
@@ -81,7 +91,7 @@ if (form) {
   const labelFor = (el: HTMLElement): string => {
     const name = el.getAttribute("name") ?? "";
     const field = el.closest<HTMLElement>("[data-field]");
-    const base = field?.querySelector("label")?.childNodes[0]?.textContent?.trim() ?? "This field";
+    const base = field?.dataset.label ?? field?.querySelector("label")?.childNodes[0]?.textContent?.trim() ?? "This field";
     let m: RegExpMatchArray | null;
     if ((m = name.match(/^child(\d)_/))) return `Child ${m[1]}: ${base}`;
     if ((m = name.match(/^ec(\d)_/))) return `Emergency contact ${m[1]}: ${base}`;
@@ -105,7 +115,11 @@ if (form) {
       }
       return "";
     }
-    if (el instanceof HTMLInputElement && el.type === "radio") return "Please choose yes or no.";
+    if (el instanceof HTMLInputElement && el.type === "radio") {
+      if (el.name.endsWith("_program")) return "Please choose a program.";
+      if (el.name.endsWith("_payment")) return "Please choose a payment method.";
+      return "Please choose yes or no.";
+    }
     if (v.valueMissing) {
       if (el instanceof HTMLSelectElement) return "Please choose an option.";
       if (el.name.startsWith("sig_") || el.name.endsWith("_sig")) return "Please type your full name to sign.";

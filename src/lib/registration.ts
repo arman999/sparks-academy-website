@@ -2,7 +2,7 @@
  * Registration handling: validate → spam check (Turnstile) → email (Resend) → save (D1).
  * Kept free of Astro/Cloudflare imports so it can be unit-tested anywhere.
  */
-import { GRADES, MAX_CHILDREN, POLICY_VERSION, photoQuestions, policies } from "../data/registration";
+import { GRADES, MAX_CHILDREN, PAYMENT_OPTIONS, POLICY_VERSION, PROGRAMS, photoQuestions, policies } from "../data/registration";
 
 /* ---------------- types ---------------- */
 
@@ -24,7 +24,17 @@ export interface Registration {
   city: string;
   email: string;
   phone: string;
-  children: { name: string; dob: string; grade: string; allergies: string }[];
+  children: {
+    name: string;
+    dob: string;
+    grade: string;
+    allergies: string;
+    /** Program label, e.g. "1-Day Program (Mondays)" */
+    program: string;
+    school: string;
+    /** Payment label, e.g. "Private pay (out of pocket)" */
+    payment: string;
+  }[];
   emergencyContacts: { name: string; phone: string }[];
   additionalPickup: string;
   hospital: { name: string; city: string };
@@ -103,7 +113,12 @@ export function parseRegistration(form: FormData): { data?: Registration; errors
     const grade = text(form, `child${i}_grade`);
     if (!GRADES.includes(grade)) errors[`child${i}_grade`] = "Please choose a grade.";
     const allergies = need(`child${i}_allergies`, "allergies, or “None”", MAX_LONG);
-    children.push({ name, dob, grade, allergies });
+    const program = PROGRAMS.find((p) => p.value === text(form, `child${i}_program`));
+    if (!program) errors[`child${i}_program`] = "Please choose a program.";
+    const school = need(`child${i}_school`, "your child’s school");
+    const payment = PAYMENT_OPTIONS.find((p) => p.value === text(form, `child${i}_payment`));
+    if (!payment) errors[`child${i}_payment`] = "Please choose a payment method.";
+    children.push({ name, dob, grade, allergies, program: program?.label ?? "", school, payment: payment?.label ?? "" });
   }
 
   const emergencyContacts: Registration["emergencyContacts"] = [];
@@ -188,7 +203,14 @@ export function registrationSummaryHtml(d: Registration, submittedAt: string): s
   const parents = d.parents.map((p, i) => row(`Parent/Guardian ${i + 1}`, fullName(p))).join("");
   const contact = row("Email", d.email) + row("Phone", d.phone) + row("City", d.city);
   const kids = d.children
-    .map((c, i) => row(`Child ${i + 1}`, `${c.name} · ${c.grade} grade · born ${c.dob}`) + row("Allergies", c.allergies))
+    .map(
+      (c, i) =>
+        row(`Child ${i + 1}`, `${c.name} · ${c.grade === "K" ? "Kindergarten" : `${c.grade} grade`} · born ${c.dob}`) +
+        row("Allergies", c.allergies) +
+        row("Program", c.program) +
+        row("School", c.school) +
+        row("Payment", c.payment),
+    )
     .join("");
   const ecs = d.emergencyContacts.map((c, i) => row(`Emergency contact ${i + 1}`, `${c.name} · ${c.phone}`)).join("");
   const pickup = row("Other authorized adults", d.additionalPickup) + row("Preferred hospital", `${d.hospital.name}, ${d.hospital.city}`);

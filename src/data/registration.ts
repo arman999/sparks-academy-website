@@ -7,7 +7,7 @@
    family agreed to.
    ================================================================== */
 
-export const POLICY_VERSION = "2026-10-22";
+export const POLICY_VERSION = "2026-12-20";
 
 /** Name of the host facility, shown in the Release of Liability. Fill this in. */
 export const FACILITY_NAME = "";
@@ -20,7 +20,20 @@ export const formIntro = {
 };
 
 export const MAX_CHILDREN = 4;
-export const GRADES = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
+export const GRADES = ["K", "1st", "2nd", "3rd", "4th", "5th", "6th"];
+
+/** Program choices for each child. `value` is what the form sends; `label` is what parents see. */
+export const PROGRAMS = [
+  { value: "mon", label: "1-Day Program (Mondays)" },
+  { value: "fri", label: "1-Day Program (Fridays)" },
+  { value: "mon_fri", label: "2-Day Program (Mondays and Fridays)" },
+] as const;
+
+/** How the family plans to pay, asked for each child. */
+export const PAYMENT_OPTIONS = [
+  { value: "charter", label: "Charter school funds (e.g., instructional/enrichment funds)" },
+  { value: "private", label: "Private pay (out of pocket)" },
+] as const;
 
 export const photoQuestions = [
   {

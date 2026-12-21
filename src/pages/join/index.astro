@@ -7,7 +7,7 @@ import Field from "../../components/form/Field.astro";
 import Section from "../../components/form/Section.astro";
 import PolicyText from "../../components/form/PolicyText.astro";
 import { site } from "../../data/site";
-import { formIntro, GRADES, MAX_CHILDREN, photoQuestions, policies } from "../../data/registration";
+import { formIntro, GRADES, MAX_CHILDREN, PAYMENT_OPTIONS, photoQuestions, policies, PROGRAMS } from "../../data/registration";
 
 // Public key for Cloudflare Turnstile. Falls back to Cloudflare's always-pass test key.
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
@@ -136,6 +136,41 @@ const steps = [
                   hint="Please list any allergies to anything. If none, write “None”."
                   class="sm:col-span-2"
                 />
+                <fieldset class="sm:col-span-2">
+                  <legend class="mb-1.5 font-bold text-ink">
+                    Please select a program: <span class="text-brand" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="flex flex-wrap gap-3" data-field={`child${n}_program`} data-label="Program">
+                    {PROGRAMS.map((p, i) => (
+                      <label class="choice">
+                        <input type="radio" name={`child${n}_program`} value={p.value} required={n === 1 && i === 0} class="peer sr-only" />
+                        <span class="choice-pill">{p.label}</span>
+                      </label>
+                    ))}
+                    <p id={`f-child${n}_program-error`} class="field-error hidden w-full text-sm font-bold text-[#b42318]" aria-live="polite"></p>
+                  </div>
+                </fieldset>
+                <Field
+                  name={`child${n}_school`}
+                  label="Which charter school or school is your child enrolled in?"
+                  required={n === 1}
+                  autocomplete="off"
+                  class="sm:col-span-2"
+                />
+                <fieldset class="sm:col-span-2">
+                  <legend class="mb-1.5 font-bold text-ink">
+                    What is your preferred payment method? <span class="text-brand" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="flex flex-wrap gap-3" data-field={`child${n}_payment`} data-label="Payment">
+                    {PAYMENT_OPTIONS.map((p, i) => (
+                      <label class="choice">
+                        <input type="radio" name={`child${n}_payment`} value={p.value} required={n === 1 && i === 0} class="peer sr-only" />
+                        <span class="choice-pill">{p.label}</span>
+                      </label>
+                    ))}
+                    <p id={`f-child${n}_payment-error`} class="field-error hidden w-full text-sm font-bold text-[#b42318]" aria-live="polite"></p>
+                  </div>
+                </fieldset>
               </div>
             </fieldset>
           ))}
@@ -192,7 +227,7 @@ const steps = [
                 <p id={`f-${q.id}-error`} class="field-error hidden w-full text-sm font-bold text-[#b42318]" aria-live="polite"></p>
               </div>
               <div class="mt-5 max-w-md" data-photo-sig>
-                <Field name={`${q.id}_sig`} label="Type your full name as your e-signature" signature autocomplete="name" hint="Only needed if you answered yes." />
+                <Field name={`${q.id}_sig`} label="Type your full name as your e-signature" signature autocomplete="name" hint="Required when giving permission." />
               </div>
             </fieldset>
           ))}
