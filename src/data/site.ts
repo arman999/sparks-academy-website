@@ -42,7 +42,7 @@ export const hero = {
   secondaryCta: { label: "Explore our programs", href: "#programs" },
   facts: [
     { icon: "users", text: "Grades K–6" },
-    { icon: "calendar", text: "Fridays & Mondays, 10 AM–3 PM" },
+    { icon: "calendar", text: "Fridays & Mondays, 9:30 AM–3 PM" },
     { icon: "mapPin", text: "Riverside, CA" },
   ] satisfies { icon: IconName; text: string }[],
   // Describe the hero photo for screen readers (used once src/assets/hero.jpg exists)
@@ -127,7 +127,7 @@ export const program = {
   },
   character: {
     time: "9:30 – 10:00 AM",
-    title: "Free & optional character session",
+    title: "Mindset & Character Building session",
     body: "Before our 10:00 AM sessions, we host a gathering focused exclusively on character development. This inclusive space welcomes families of all backgrounds to explore the timeless qualities that build strong, ethical, and resilient character.",
     characterTags: ["Integrity", "Courage", "Curiosity", "Generosity", "Truthfulness", "Empathy", "Responsibility", "Focus", "Confidence", "Kindness", "Self-discipline", "Initiative", "Respect", "Patience", "Wisdom", "Teamwork"],
   },
@@ -136,8 +136,8 @@ export const program = {
     note: "Questions about the location? Call us anytime.",
   },
    enrichmentFees: [
-    { label: "1 session a week enrichment", price: "$190", unit: "per month, per child" },
-    { label: "2 sessions a week enrichment", price: "$350", unit: "per month, per child" },
+    { label: "1 session a week enrichment", price: "$150", unit: "per month, per child" },
+    { label: "2 sessions a week enrichment", price: "$250", unit: "per month, per child" },
   ],
   peanutFree:
     "Sparks is a peanut-free space. To help keep all learners safe, please make sure all snacks and lunches are peanut-free.",
@@ -182,7 +182,7 @@ export const faq = {
     },
     {
       q: "How much are the enrichment fees?",
-      a: "Our weekly enrichment sessions are $190 a month per student for one session per week, or $350 a month for two sessions per week (Mondays and Fridays).",
+      a: "Our weekly enrichment sessions are $150 a month per student for one session per week, or $250 a month for two sessions per week (Mondays and Fridays).",
     },
     {
       q: "Will I be able to watch my student during sessions?",
@@ -205,7 +205,7 @@ export const faq = {
       a: "Several of our parents have recommended us to their charter schools and asked us to apply, so we are currently in the process of becoming an approved educational vendor with a few local charters. If you'd like to request Sparks Academy Enrichment as a vendor with yours, please call us at [PHONE].",
     },
     {
-      q: "What is the free character-building session at 9:30 AM?",
+      q: "What is the Mindset & Character Building session at 9:30 AM?",
       // A blank line (\n\n) starts a new paragraph.
       a:
         "Simply put: A morning session designed to nurture strong character, build self-confidence, and foster a can-do mindset, empowering children to discover their greatest potential." +
