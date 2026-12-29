@@ -157,7 +157,7 @@ export const comparison = {
     ],
     [
       "Passive, textbook-heavy routines that can feel disconnected from real life",
-      "Hands-on, student-led project-based sessions that bring learning to life through real-world applications",
+      "Student-led projects that bring learning to life through real-world applications",
     ],
     [
       "Hard tasks and mistakes feel like something to avoid under the fear and pressure of getting the wrong answer",
