@@ -15,8 +15,8 @@ export const site = {
     "A joyful project-based learning enrichment center for K–6th graders in Riverside, CA, combining academic excellence with deep character building.",
   url: "https://sparksacademyenrichment.com",
   location: "Riverside, CA",
-  phone: "559.904.0999",
-  phoneHref: "tel:+15599040999",
+  phone: "559.905.1237",
+  phoneHref: "tel:+15599051237",
   joinPath: "/join",
 };
 

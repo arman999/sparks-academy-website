@@ -277,7 +277,7 @@ export async function sendRegistrationEmails(env: RegistrationEnv, d: Registrati
         replyTo: env.NOTIFY_EMAIL.split(",")[0].trim(),
         subject: "Welcome to the Sparks family!",
         html: wrap(
-          `<h1 style="font:800 26px system-ui,sans-serif;margin:0 0 12px;color:#1155cc">Welcome to the Sparks family!</h1><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Hi ${escapeHtml(d.parents[0].first)}, thank you for registering ${escapeHtml(kids)} at Sparks Academy Enrichment. One of our coordinators will reach out soon to welcome you and answer any questions. You can also call us at 559.904.0999.</p><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Here is a copy of what you submitted, for your records:</p>${summary}`,
+          `<h1 style="font:800 26px system-ui,sans-serif;margin:0 0 12px;color:#1155cc">Welcome to the Sparks family!</h1><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Hi ${escapeHtml(d.parents[0].first)}, thank you for registering ${escapeHtml(kids)} at Sparks Academy Enrichment. One of our coordinators will reach out soon to welcome you and answer any questions. You can also call us at 559.905.1237.</p><p style="font:16px/1.6 system-ui,sans-serif;color:#3d3a36">Here is a copy of what you submitted, for your records:</p>${summary}`,
         ),
       });
       status.push("confirm:sent");
@@ -342,7 +342,7 @@ function respond(request: Request, status: number, body: { ok: boolean; message?
 <body style="font:17px/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1.25rem;color:#0a0908">
 <h1 style="color:#1155cc">Almost there!</h1><p>${escapeHtml(body.message ?? "Please fix the following and submit again:")}</p><ul>${list}</ul>
 <p><a href="javascript:history.back()" style="color:#1155cc;font-weight:800">← Go back to the form</a> (your answers are kept)</p>
-<p>Need help? Call us at <a href="tel:+15599040999">559.904.0999</a>.</p></body></html>`;
+<p>Need help? Call us at <a href="tel:+15599051237">559.905.1237</a>.</p></body></html>`;
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
@@ -392,7 +392,7 @@ export async function handleRegistration(request: Request, env: RegistrationEnv)
     console.error("Registration could not be saved or emailed", JSON.stringify(data));
     return respond(request, 500, {
       ok: false,
-      message: "Something went wrong on our side and your registration was not received. Please try again in a few minutes or call us at 559.904.0999.",
+      message: "Something went wrong on our side and your registration was not received. Please try again in a few minutes or call us at 559.905.1237.",
     });
   }
   return respond(request, 200, { ok: true });

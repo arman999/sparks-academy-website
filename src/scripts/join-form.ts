@@ -270,7 +270,7 @@ if (form) {
       window.turnstile?.reset();
       summary?.focus();
     } catch {
-      showSummary([], "We couldn’t reach our server. Please check your connection and try again, or call us at 559.904.0999.");
+      showSummary([], "We couldn’t reach our server. Please check your connection and try again, or call us at 559.905.1237.");
       summary?.focus();
     } finally {
       if (!succeeded) setBusy(false);
