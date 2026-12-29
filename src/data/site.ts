@@ -128,7 +128,7 @@ export const program = {
   character: {
     time: "9:30 – 10:00 AM",
     title: "Mindset & Character Building session",
-    body: "Before our 10:00 AM sessions, we host a gathering focused exclusively on character development. This inclusive space welcomes families of all backgrounds to explore the timeless qualities that build strong, ethical, and resilient character.",
+    body: "Before our 10:00 AM sessions, we host a session focused exclusively on character development. This inclusive space welcomes families of all backgrounds to explore the timeless qualities that build strong, ethical, and resilient character.",
     characterTags: ["Integrity", "Courage", "Curiosity", "Generosity", "Truthfulness", "Empathy", "Responsibility", "Focus", "Confidence", "Kindness", "Self-discipline", "Initiative", "Respect", "Patience", "Wisdom", "Teamwork"],
   },
   location: {
